@@ -1,0 +1,21 @@
+{% extends 'polls/index.html' %}
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+    <h1 class="text-center mb-4">Canteen</h1>
+    
+    <div class="col-md-8">
+        <h3>Welcome, {{user.username}} </h3>
+        <p>Email: {{user.email}} </p>
+        <a href="{% url 'logout' %}" class="btn btn-danger">Logout</a>
+    </div>
+
+     <div class="d-flex justify-content-center mb-4 gap-1">
+        <a href="{% url 'question_list' %}"><button class="btn btn-primary">Questions</button></a>
+        <a href="{% url 'choice_list' %}"><button class="btn btn-secondary">Choices</button></a>
+        <a href="{% url 'login' %}"><button class="btn btn-success">Log in</button></a>
+       </div>
+
+</div>
+
+{% endblock %}

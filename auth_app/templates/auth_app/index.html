@@ -1,0 +1,599 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LU Kitchen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="{% static 'auth_app/style.css' %}">
+  <!-- <a href="{% url 'menu' %}">Menu</a> -->
+
+
+
+  
+
+  <style>
+    /*  Root Variables ===== */
+
+
+:root {
+  --bg: #eef8f5;
+  --card: #ffffff;
+  --accent: #25443a;
+  --muted: #748a80;
+  --shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  --radius: 18px;
+  --radius-xl: 28px;
+  --max: 1050px;
+}
+
+/* Global Styles */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  color: var(--accent);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/*  Container */
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/*  Header / Navigation */
+header {
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+.brand .title {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.menu a {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.search input {
+  width: 180px;
+  border-radius: 999px;
+  border: 1px solid rgba(0,0,0,0.12);
+  padding: 8px 12px;
+  font-size: 13px;
+  background: #fff;
+}
+
+/*  Hero Section  */
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 26px;
+  align-items: center;
+  padding: 28px 0;
+}
+
+.hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  margin: 0 0 10px;
+}
+
+.tagline {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.subtext {
+  font-size: 12.5px;
+  color: #425c51;
+  max-width: 460px;
+}
+
+.hero-plate {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.hero-plate img {
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+/*  Section Titles */
+.section-title {
+  text-align: center;
+  margin: 36px 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* About Us  */
+.about {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+.about .img-stack {
+  display: grid;
+  grid-template-columns: 120px 120px;
+  gap: 14px;
+}
+
+.about .img-stack img {
+  border-radius: 60px;
+  box-shadow: var(--shadow);
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+.about p {
+  margin: 0;
+  font-size: 13px;
+  color: #425c51;
+}
+
+/*  Most Popular Food  */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow);
+  padding: 12px;
+}
+
+.card img {
+  border-radius: 16px;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+.pill {
+  background: #f3f6f5;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.price {
+  background: #d9efe4;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+/*  Why Choose Us  */
+.why {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.why .why-card {
+  background: #cfe3d8;
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.why h4 {
+  margin: 0 0 6px;
+}
+
+.why p {
+  margin: 0;
+  font-size: 13px;
+  color: #425c51;
+}
+.img-stack {
+  display: grid;
+  grid-template-columns: 120px 120px;
+  gap: 14px;
+}
+
+.img-stack img {
+  border-radius: 60px;
+  box-shadow: var(--shadow);
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+/* Overlapping Image Stack */
+.img-stack {
+  display: flex;
+  position: relative;
+}
+
+.img-stack img {
+  width: 100px;   
+  height: 100px;  
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  object-fit: cover;
+}
+
+/* second image overlaps to the right */
+.img-stack img:nth-child(2) {
+  position: absolute;
+  left: 60px;  
+  top: 20px;  
+}
+
+
+/*  Testimonials */
+.testi .item {
+  display: grid;
+  grid-template-columns: 1fr .7fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.testi .quote {
+  background: var(--card);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.stars {
+  color: #ffb400;
+}
+
+/*  Footer  */
+footer {
+  margin-top: 28px;
+  padding: 26px 0;
+  background: var(--bg);
+  border-top: 1px solid rgba(0,0,0,0.06);
+}
+
+.foot {
+  display: grid;
+  grid-template-columns: .7fr .7fr 1fr;
+  gap: 22px;
+}
+
+.logo-col {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.logo-col img {
+  width: 58px;
+  height: 58px;
+  border-radius: 12px;
+}
+
+.foot h5 {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.foot p, .foot li {
+  font-size: 13px;
+  color: #425c51;
+  margin: 0;
+}
+
+.foot ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .about { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .why { grid-template-columns: 1fr; }
+  .testi .item { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .menu { display: none; }
+  .cards { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: 1fr; }
+}
+
+
+.search-cart-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.search {
+  position: relative;
+}
+
+.search input {
+  padding: 8px 36px 8px 12px;
+  border-radius: 25px;
+  border: 1px solid rgba(0,0,0,0.2);
+  font-size: 14px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #25443a;
+}
+
+.cart {
+  position: relative;
+  cursor: pointer;
+}
+
+.cart-icon {
+  font-size: 24px;
+  color: #25443a;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #d9534f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 50%;
+}
+
+.cart-dropdown {
+  display: none;
+  position: absolute;
+  top: 36px;
+  right: 0;
+  width: 220px;
+  background: #fff;
+  border: 1px solid #ccc;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  border-radius: 8px;
+  padding: 10px;
+  z-index: 100;
+}
+
+  </style>
+
+
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="{% static 'logo.jpg' %}" alt="Logo" />
+        <div class="title">&nbsp;</div>
+      </div>
+
+      <nav class="menu">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="{% url 'menu' %}">Menu</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+
+      <div class="search-cart-wrapper">
+        <form class="search">
+          <input type="search" placeholder="Search for dishes..." />
+          <button type="submit" class="search-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+              <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85zm-5.242.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/>
+            </svg>
+          </button>
+        </form>
+
+        <div class="cart" onclick="toggleCartDropdown()">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16" class="cart-icon"> -->
+            <path d="M0 1a1 1 0 0 1 1-1h1.5a1 1 0 0 1 .96.74L3.89 2H14a1 1 0 0 1 .96 1.27l-1.5 6A1 1 0 0 1 12.5 10H4a1 1 0 0 1-.96-.74L1.61 2H1a1 1 0 0 1-1-1zm4.5 11a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm7 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
+          </svg>
+
+          <div class="cart-dropdown" id="cart-dropdown">
+            <p>Your cart is empty.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div>
+        <h1>LU Kitchen</h1>
+        <div class="tagline">We Serve Delicious Food</div>
+        <p class="subtext">
+          Fresh ingredients, rich flavors, and a touch of love. Every bite is made to satisfy your cravings.
+        </p>
+      </div>
+
+      <div class="img-stack">
+        <img src="{% static 'Dish 2.jpg' %}" alt="Dish 2" />
+        <img src="{% static 'Dish 1.jpg' %}" alt="Dish 1" />
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <h3 class="section-title" id="about"></h3>
+    <section class="about">
+      <div class="img-stack">
+        <img src="{% static 'shake.jpg' %}" alt="Shake" />
+        <img src="{% static 'dessert.jpg' %}" alt="Dessert" />
+      </div>
+
+      <div>
+        <h3>About Us</h3>
+        <p>
+          We serve food made with fresh ingredients and a passion for taste—from snacks to full meals, every dish is cooked with care. Our goal is simple: to make you happy with every bite.
+        </p>
+      </div>
+    </section>
+
+    <!-- Menu Section -->
+    <h3 class="section-title" id="menu">Most Popular Food</h3>
+    <section class="cards">
+      <article class="card">
+        <img src="{% static 'samosa.jpg' %}" alt="Samosa" />
+        <div class="card-footer">
+          <span class="pill">Samosa</span>
+          <span class="price">Tk 15/-</span>
+        </div>
+      </article>
+      <article class="card">
+        <img src="{% static 'pasta.jpg' %}" alt="Pasta" />
+        <div class="card-footer">
+          <span class="pill">Pasta</span>
+          <span class="price">Tk 150/-</span>
+        </div>
+      </article>
+      <article class="card">
+        <img src="{% static 'desi meal.jpg' %}" alt="Desi Meal" />
+        <div class="card-footer">
+          <span class="pill">Desi Meal</span>
+          <span class="price">Tk 200/-</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Why Choose Us -->
+    <h3 class="section-title">Why Choose Our Food</h3>
+    <section class="why">
+      <div class="why-card">
+        <h4>Quality Food</h4>
+        <p>High-quality, freshly sourced ingredients and careful cooking deliver consistent taste and nutrition—every single time.</p>
+      </div>
+      <div class="why-card">
+        <h4>Super Taste</h4>
+        <p>Taste that lingers! We balance flavors with authentic freshness, ensuring every bite is memorable.</p>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <h3 class="section-title">Customers Say</h3>
+    <section class="testi">
+      <div class="item">
+        <div class="quote">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <img src="{% static 'moriom.jpg' %}" alt="User" style="width:36px;height:36px;border-radius:50%" />
+            <strong>Moriam</strong>
+            <span class="stars">★★★★★</span>
+          </div>
+          <p>“The food was delicious and the presentation was beautiful. I, with my friends especially enjoyed the Samosa which was bursting with flavor!”</p>
+        </div>
+        <div class="img-stack">
+          <img src="{% static 'shake.jpg' %}" alt="Shake" />
+          <img src="{% static 'dessert.jpg' %}" alt="Dessert" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container foot">
+      <div class="logo-col">
+        <img src="{% static 'logo.jpg' %}" alt="Logo" />
+        <div>
+          <div style="font-weight:700">LU Kitchen</div>
+          <small>Love in every bite</small>
+        </div>
+      </div>
+      <div>
+        <h5>Opening Hours</h5>
+        <p>Sun–Thu: 10:00 AM–03:30 PM<br>Saturday: 09:00 AM–04:00 PM<br>Friday: Closed</p>
+      </div>
+      <div>
+        <h5>Contact Us</h5>
+        <ul>
+          <li>Leading University</li>
+          <li>Ragibnagar, South Surma</li>
+          <li>Sylhet–3112</li>
+          <li>Phone: +8801785484979</li>
+          <li>Email: info@lu-ck.bd</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+
